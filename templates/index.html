@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Secure Code Analyzer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 text-white p-6">
+
+<div class="max-w-4xl mx-auto">
+
+    <h1 class="text-4xl font-bold mb-4 text-center">
+        🔐 AI Secure Code Analyzer
+    </h1>
+
+    <p class="text-gray-400 text-center mb-6">
+        Analyze code vulnerabilities using AI (SQL Injection, XSS, Auth flaws)
+    </p>
+
+    <textarea id="code"
+        class="w-full h-56 p-4 bg-gray-800 border border-gray-700 rounded-lg font-mono text-sm"
+        placeholder="Paste your code here..."></textarea>
+
+    <button onclick="analyze()"
+        class="mt-4 w-full bg-blue-600 hover:bg-blue-700 py-2 rounded-lg font-semibold">
+        🚀 Analyze Code
+    </button>
+
+    <h2 class="text-xl mt-6 font-semibold">Result:</h2>
+
+    <pre id="result"
+        class="bg-black text-green-400 p-4 mt-2 rounded-lg whitespace-pre-wrap h-64 overflow-auto">
+    </pre>
+
+</div>
+
+<script>
+async function analyze() {
+    let code = document.getElementById("code").value;
+
+    document.getElementById("result").innerText = "⏳ Analyzing...";
+
+    let res = await fetch('/analyze', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({code})
+    });
+
+    let data = await res.json();
+    document.getElementById("result").innerText = data.result;
+}
+</script>
+
+</body>
+</html>
